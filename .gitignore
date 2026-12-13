@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+outputs/
+*.safetensors
+*.ckpt
+*.pt
+.DS_Store
+*.log
+.hf_cache/

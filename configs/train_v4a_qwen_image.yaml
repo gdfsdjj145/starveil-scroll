@@ -1,0 +1,64 @@
+# Reference ai-toolkit training config for StarVeil-Scroll V4-A (Qwen/Qwen-Image)
+# Trained on single NVIDIA A100-40GB (~2h36m, 2,400 steps, torchao float8 base + pure bf16 LoRA)
+job: extension
+config:
+  name: "starveil_scroll_v4a_t2i"
+  process:
+    - type: "sd_trainer"
+      training_folder: "./output_v4"
+      device: cuda:0
+      network:
+        type: "lora"
+        linear: 64
+        linear_alpha: 64
+      save:
+        dtype: bfloat16
+        save_every: 600
+        max_step_saves_to_keep: 5
+        push_to_hub: false
+      datasets:
+        - folder_path: "./datasets/dataset_v4a_t2i"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.12
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          resolution: [768, 1024]
+      train:
+        batch_size: 1
+        steps: 2400
+        gradient_accumulation_steps: 2
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        timestep_type: "weighted"
+        optimizer: "adamw8bit"
+        lr: 1.0e-4
+        lr_scheduler: "cosine"
+        min_lr: 1.0e-5
+        ema_config:
+          use_ema: true
+          ema_decay: 0.99
+        dtype: bf16
+        cache_text_embeddings: true
+      model:
+        name_or_path: "Qwen/Qwen-Image"
+        arch: "qwen_image"
+        quantize: true
+        qtype: "float8"
+        quantize_te: true
+        qtype_te: "float8"
+        low_vram: true
+      sample:
+        sampler: "flowmatch"
+        sample_every: 600
+        width: 768
+        height: 1344
+        neg: " "
+        seed: 42
+        walk_seed: false
+        guidance_scale: 4.0
+        sample_steps: 24
+meta:
+  name: "starveil_scroll_v4a_t2i"
+  version: "4.0"
