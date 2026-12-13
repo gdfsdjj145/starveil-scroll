@@ -21,7 +21,7 @@ from huggingface_hub import hf_hub_download
 
 from .stitcher import GutterStyle, SeamReport, make_overlap_ctrl, stitch_scroll
 
-DEFAULT_HF_REPO = "gdfsdjj145/StarVeil-Scroll-V4"
+DEFAULT_HF_REPO = "kajianAI/StarVeil-Scroll-V4"
 V4A_FILENAME = "starveil_scroll_v4a_t2i.safetensors"
 V4B_FILENAME = "starveil_scroll_v4b_continue.safetensors"
 

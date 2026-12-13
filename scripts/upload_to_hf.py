@@ -32,7 +32,7 @@ def sha256_file(path: Path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo-id", required=True, help="Target HF repo, e.g. gdfsdjj145/StarVeil-Scroll-V4")
+    ap.add_argument("--repo-id", default="kajianAI/StarVeil-Scroll-V4", help="Target HF repo, e.g. kajianAI/StarVeil-Scroll-V4")
     ap.add_argument("--ckpt-dir", type=Path, required=True, help="Directory holding the verified .safetensors weights")
     ap.add_argument("--private", action="store_true", help="Create as private HF repo first")
     args = ap.parse_args()

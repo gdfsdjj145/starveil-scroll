@@ -8,6 +8,7 @@
 [![English](https://img.shields.io/badge/README-English-1f6feb?style=for-the-badge)](README.md)
 [![中文](https://img.shields.io/badge/文档-简体中文-e11d48?style=for-the-badge)](README_ZH.md)
 [![在线体验](https://img.shields.io/badge/一键在线体验-StarVeil_AI-f59e0b?style=for-the-badge)](https://starveilai.com)
+[![Hugging Face 权重](https://img.shields.io/badge/Hugging_Face-StarVeil--Scroll--V4-ffd21e?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/kajianAI/StarVeil-Scroll-V4)
 [![代码协议](https://img.shields.io/badge/代码协议-Apache_2.0-22c55e?style=for-the-badge)](LICENSE)
 [![权重协议](https://img.shields.io/badge/权重协议-CC--BY--NC--4.0-8b5cf6?style=for-the-badge)](MODEL_LICENSE.md)
 [![训练看板](https://img.shields.io/badge/SwanLab-训练全记录-0ea5e9?style=for-the-badge)](https://swanlab.cn/@gdfsdjj145/starveil-comic-layout)
@@ -104,7 +105,7 @@ flowchart LR
 | **`starveil_scroll_v4b_continue.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 1,200 | 1.18 GB | `df1eb93f9ea9` | `CC-BY-NC-4.0` | 主力双控续画权重（`ctrl_1` + `ctrl_2`） |
 | **`starveil_scroll_v4b_continue_000000800.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 800 | 1.18 GB | `2b9104fba1fd` | `CC-BY-NC-4.0` | 轻拟合备选版（需要更大构图自由度时可选） |
 
-- **Hugging Face 仓库**：`gdfsdjj145/StarVeil-Scroll-V4`
+- **Hugging Face 仓库**：[kajianAI/StarVeil-Scroll-V4](https://huggingface.co/kajianAI/StarVeil-Scroll-V4)（`StarVeilScrollEngine` 自动拉取）
 - **Google Drive 官方高速直链镜像（立即可下）**：[v4_continuous_scroll 云盘目录](https://drive.google.com/drive/folders/1BdCYavMBJy4bo-242Cf3-Flwl9CMv99v)
 
 ---

@@ -8,6 +8,7 @@
 [![English](https://img.shields.io/badge/README-English-1f6feb?style=for-the-badge)](README.md)
 [![中文](https://img.shields.io/badge/文档-简体中文-e11d48?style=for-the-badge)](README_ZH.md)
 [![Live Studio](https://img.shields.io/badge/Try_Online-StarVeil_AI-f59e0b?style=for-the-badge)](https://starveilai.com)
+[![Hugging Face Weights](https://img.shields.io/badge/Hugging_Face-StarVeil--Scroll--V4-ffd21e?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/kajianAI/StarVeil-Scroll-V4)
 [![Code License](https://img.shields.io/badge/Code-Apache_2.0-22c55e?style=for-the-badge)](LICENSE)
 [![Weights License](https://img.shields.io/badge/Weights-CC--BY--NC--4.0-8b5cf6?style=for-the-badge)](MODEL_LICENSE.md)
 [![SwanLab Logs](https://img.shields.io/badge/Training_Logs-SwanLab-0ea5e9?style=for-the-badge)](https://swanlab.cn/@gdfsdjj145/starveil-comic-layout)
@@ -103,7 +104,7 @@ During evaluation, we discovered a subtle but critical inference rule:
 | **`starveil_scroll_v4b_continue.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 1,200 | 1.18 GB | `df1eb93f9ea9` | `CC-BY-NC-4.0` | Primary Dual-Control continuation (`ctrl_1` + `ctrl_2`) |
 | **`starveil_scroll_v4b_continue_000000800.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 800 | 1.18 GB | `2b9104fba1fd` | `CC-BY-NC-4.0` | Lighter-fit alternative with slightly higher layout freedom |
 
-- **Hugging Face Hub**: `gdfsdjj145/StarVeil-Scroll-V4` *(auto-downloaded by `StarVeilScrollEngine` once published)*
+- **Hugging Face Hub**: [kajianAI/StarVeil-Scroll-V4](https://huggingface.co/kajianAI/StarVeil-Scroll-V4) *(auto-downloaded by `StarVeilScrollEngine`)*
 - **Official Google Drive Mirror (Available Immediately)**: [v4_continuous_scroll Drive Folder](https://drive.google.com/drive/folders/1BdCYavMBJy4bo-242Cf3-Flwl9CMv99v)
 
 ---
