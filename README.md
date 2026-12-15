@@ -92,6 +92,19 @@ During evaluation, we discovered a subtle but critical inference rule:
 
 ![V4-B Constant 1.0 Ablation Proof](assets/e2e_02_ablation_sched_vs_const10.jpg)
 
+---
+
+### 5. Training Convergence Proof (`Step 0 → 2400` on SwanLab)
+
+Full loss curves and live validation samples across training are logged publicly on **[SwanLab (`starveil-comic-layout`)](https://swanlab.cn/@gdfsdjj145/starveil-comic-layout)**. Below is the `V4-A` convergence trajectory from base `Qwen/Qwen-Image` (full-bleed illustrations with zero gutters) to crisp serialized webtoon framing at Step 2,400:
+
+<details>
+<summary><b>Click to expand V4-A Step 0 → 600 → 1200 → 1800 → 2400 Progression Grid</b></summary>
+<p align="center">
+  <img src="assets/progression_v4a_0_to_2400.jpg" width="880"/>
+</p>
+</details>
+
 > Read the full engineering breakdown — including our **Bottom-Gutter-Gated Stitcher** and **40× 40GB-VRAM FP8+bf16 inference recipe** — in [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md).
 
 ---
@@ -104,8 +117,7 @@ During evaluation, we discovered a subtle but critical inference rule:
 | **`starveil_scroll_v4b_continue.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 1,200 | 1.18 GB | `df1eb93f9ea9` | `CC-BY-NC-4.0` | Primary Dual-Control continuation (`ctrl_1` + `ctrl_2`) |
 | **`starveil_scroll_v4b_continue_000000800.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 800 | 1.18 GB | `2b9104fba1fd` | `CC-BY-NC-4.0` | Lighter-fit alternative with slightly higher layout freedom |
 
-- **Hugging Face Hub**: [kajianAI/StarVeil-Scroll-V4](https://huggingface.co/kajianAI/StarVeil-Scroll-V4) *(auto-downloaded by `StarVeilScrollEngine`)*
-- **Official Google Drive Mirror (Available Immediately)**: [v4_continuous_scroll Drive Folder](https://drive.google.com/drive/folders/1BdCYavMBJy4bo-242Cf3-Flwl9CMv99v)
+- **Hugging Face Hub (Official Download)**: [kajianAI/StarVeil-Scroll-V4](https://huggingface.co/kajianAI/StarVeil-Scroll-V4) *(auto-downloaded by `StarVeilScrollEngine`)*
 
 ---
 
@@ -133,7 +145,7 @@ python scripts/generate_scroll.py --preset dark_cyber_tall --out outputs/cyber_t
 # Reproduce the full 3-screen Snow Samurai continuous scroll (V4-A -> V4-B -> V4-B):
 python scripts/generate_scroll.py --preset grad_snow_samurai_3screen --out outputs/samurai_3screen
 
-# Using locally downloaded .safetensors (e.g. from Google Drive mirror):
+# Or using locally downloaded .safetensors weights:
 python scripts/generate_scroll.py \
   --preset grad_snow_samurai_3screen \
   --v4a-lora ./checkpoints/starveil_scroll_v4a_t2i.safetensors \

@@ -26,6 +26,8 @@ Rather than forcing a single T2I model to hallucinate 3000+ px tall images in on
 - **Training**: 2,400 steps on single NVIDIA A100-40GB (`2h36m`), `lr=1e-4` cosine to `1e-5`, `adamw8bit`, EMA `0.99`, `torchao` `float8` base + pure `bf16` LoRA (`ai-toolkit`, SwanLab run [`ziutw0p9`](https://swanlab.cn/@gdfsdjj145/starveil-comic-layout/runs/ziutw0p9)).
 - **Result**: Eliminated single-poster collage bias completely; native `1:2.6` single-shot strips scored **`9.48/10`** across both romance and dark action.
 
+![V4-A Training Evolution Step 0 to Step 2400](../assets/progression_v4a_0_to_2400.jpg)
+
 ### Engine B — `starveil_scroll_v4b_continue` (`Qwen/Qwen-Image-Edit-2509` Dual-Control)
 - **Dataset**: 28 verified exact dual-control continuation triplets `(ctrl_1, ctrl_2) → target`:
   - **`ctrl_1` (`prev_full`)**: Full previous `9:16` screen — locks character faces, hair, outfits, lighting palette, and crisp slanted panel brushwork.

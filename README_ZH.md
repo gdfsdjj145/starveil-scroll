@@ -93,6 +93,19 @@ flowchart LR
 
 ![V4-B 恒定 1.0 消融实证](assets/e2e_02_ablation_sched_vs_const10.jpg)
 
+---
+
+### 5. 训练演进实录（`Step 0 → 2400` · SwanLab 全程追踪）
+
+完整 Loss 曲线与各阶段验证样张均记录在 **[SwanLab (`starveil-comic-layout`)](https://swanlab.cn/@gdfsdjj145/starveil-comic-layout)**。下图展示了 `V4-A` 从原版 `Qwen/Qwen-Image`（无留白满幅插画）一步步收敛出 45%+ 呼吸留白、锐利斜切分镜与零错字中文气泡的完整演进：
+
+<details>
+<summary><b>点击展开：V4-A Step 0 → 600 → 1200 → 1800 → 2400 完整训练演进对比图</b></summary>
+<p align="center">
+  <img src="assets/progression_v4a_0_to_2400.jpg" width="880"/>
+</p>
+</details>
+
 > 完整架构设计与避坑指南（含 **底部留白门控拼接算法** 与 **40GB A100 FP8+bf16 40× 提速推理配方**）见 [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)。
 
 ---
@@ -105,8 +118,7 @@ flowchart LR
 | **`starveil_scroll_v4b_continue.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 1,200 | 1.18 GB | `df1eb93f9ea9` | `CC-BY-NC-4.0` | 主力双控续画权重（`ctrl_1` + `ctrl_2`） |
 | **`starveil_scroll_v4b_continue_000000800.safetensors`** | `Qwen/Qwen-Image-Edit-2509` | `r=64, α=64` · 800 | 1.18 GB | `2b9104fba1fd` | `CC-BY-NC-4.0` | 轻拟合备选版（需要更大构图自由度时可选） |
 
-- **Hugging Face 仓库**：[kajianAI/StarVeil-Scroll-V4](https://huggingface.co/kajianAI/StarVeil-Scroll-V4)（`StarVeilScrollEngine` 自动拉取）
-- **Google Drive 官方高速直链镜像（立即可下）**：[v4_continuous_scroll 云盘目录](https://drive.google.com/drive/folders/1BdCYavMBJy4bo-242Cf3-Flwl9CMv99v)
+- **Hugging Face 官方主仓（自动拉取）**：[kajianAI/StarVeil-Scroll-V4](https://huggingface.co/kajianAI/StarVeil-Scroll-V4)
 
 ---
 
@@ -134,7 +146,7 @@ python scripts/generate_scroll.py --preset dark_cyber_tall --out outputs/cyber_t
 # 复现端到端 1→2→3 屏雪夜武士连贯长卷（V4-A -> V4-B -> V4-B）：
 python scripts/generate_scroll.py --preset grad_snow_samurai_3screen --out outputs/samurai_3screen
 
-# 如果你已从 Google Drive 手动下载了权重文件：
+# 如果你已手动下载本地 .safetensors 权重：
 python scripts/generate_scroll.py \
   --preset grad_snow_samurai_3screen \
   --v4a-lora ./checkpoints/starveil_scroll_v4a_t2i.safetensors \
